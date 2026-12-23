@@ -5,7 +5,7 @@ Eine Webseite, die Wetter, Termine, Schlagzeilen und anderes als Zeitungsblatt s
 
 > **Experimentell und nicht kommerziell.** Das Nötigste ist ein privates Bastelprojekt. Es wird nicht verkauft, enthält keine Werbung, sammelt keine Daten und ist nicht für den produktiven Einsatz gedacht. Es gibt keine Gewähr, dass es funktioniert, und keinen Support. Das Projekt steht in keiner Verbindung zu Phomemo, Google, Open-Meteo, Cloudflare oder den genannten Redaktionen und Diensten.
 
-**Seite:** https://lepettre.github.io/t02briefing/
+**Seite:** https://pettysmith.github.io/t02briefing/
 
 ## Aufbau der Seite
 
@@ -33,7 +33,7 @@ Von links nach rechts beziehungsweise von oben nach unten:
 
 Verfügbare Rubriken: Zeitungskopf, Unwetterwarnungen, Wetter heute, Wetter morgen, Sieben Tage, Termine heute, Termine morgen, Schlagzeilen, Abfahrten, Wasserstand, Sonne und Mond, Fußball, Erdbeben, Bundestag, Heute vor … Jahren, Zitat, Horoskop, Gedicht, Sudoku, Tagesbon, Notiz.
 
-Die Adresse `https://lepettre.github.io/t02briefing/?notiz=Text` öffnet direkt die Vorlage Notiz mit diesem Text, zum Beispiel aus einem Kurzbefehl auf dem Handy.
+Die Adresse `https://pettysmith.github.io/t02briefing/?notiz=Text` öffnet direkt die Vorlage Notiz mit diesem Text, zum Beispiel aus einem Kurzbefehl auf dem Handy.
 
 ### 2. Ticker
 Die Rolle wird zum Fernschreiber. Jede angehakte Quelle wird in ihrem Abstand abgefragt, gedruckt wird nur Neues. Das Fenster muss offen bleiben; der Bildschirm bleibt per Wake Lock an. Ein Probestreifen zeigt vorher, wie es aussieht.
@@ -79,7 +79,7 @@ Alles läuft im Browser. Es gibt keinen eigenen Server und keine Datenbank; Eins
 2. **Drucker.** Oben „Verbinden“, Drucker auswählen, dann in den Einstellungen „Testdruck“.
 3. **Ort und Quellen** in den Einstellungen wählen.
 4. **Feeds und CORS.** Viele Feeds lassen sich vom Browser aus nicht direkt abrufen. Die Seite probiert dann zwei öffentliche Vermittler (unzuverlässig). Besser: `worker.js` in einen eigenen Cloudflare Worker kopieren (Workers > Create > Code einfügen > Deploy) und unter Einstellungen > Erweitert eintragen: `https://DEIN-WORKER.workers.dev/?url={url}`
-5. **Kalender.** Google Cloud Console: Projekt anlegen, „Google Calendar API“ aktivieren, unter „Google Auth Platform“ Zielgruppe „Extern“, Status „Testing“, sich selbst als Testnutzer eintragen. Dann eine OAuth-Client-ID vom Typ „Webanwendung“ anlegen und bei „Autorisierte JavaScript-Quellen“ die Adresse der Seite eintragen, ohne Pfad (z. B. `https://lepettre.github.io`). Die Client-ID unter Einstellungen > Kalender eintragen, anmelden, Kalender anhaken. Beim ersten Mal warnt Google vor einer ungeprüften App; bei eigenen Testnutzern ist das normal. Häufige Fehler: `access_denied` (nicht als Testnutzer eingetragen), „Google 403“ (Calendar API nicht aktiviert oder Kalenderzugriff im Anmeldefenster nicht angehakt).
+5. **Kalender.** Google Cloud Console: Projekt anlegen, „Google Calendar API“ aktivieren, unter „Google Auth Platform“ Zielgruppe „Extern“, Status „Testing“, sich selbst als Testnutzer eintragen. Dann eine OAuth-Client-ID vom Typ „Webanwendung“ anlegen und bei „Autorisierte JavaScript-Quellen“ die Adresse der Seite eintragen, ohne Pfad (z. B. `https://pettysmith.github.io`). Die Client-ID unter Einstellungen > Kalender eintragen, anmelden, Kalender anhaken. Beim ersten Mal warnt Google vor einer ungeprüften App; bei eigenen Testnutzern ist das normal. Häufige Fehler: `access_denied` (nicht als Testnutzer eingetragen), „Google 403“ (Calendar API nicht aktiviert oder Kalenderzugriff im Anmeldefenster nicht angehakt).
 6. **Bundestag.** Den API-Schlüssel für das DIP vergibt der Bundestag kostenlos, siehe [dip.bundestag.de](https://dip.bundestag.de/%C3%BCber-dip/hilfe/api).
 
 ## Was gedruckt wird
